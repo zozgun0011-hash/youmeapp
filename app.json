@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "YouMeApp",
+    "slug": "youmeapp",
+    "scheme": "youmeapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.youmeapp.app"
+    },
+    "android": {
+      "package": "com.youmeapp.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#071A12"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
