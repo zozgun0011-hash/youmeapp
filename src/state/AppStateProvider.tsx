@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   INITIAL_CANDIDATES,
   INITIAL_CONTACTS,
@@ -129,6 +130,43 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [conversations, setConversations] = useState<Conversation[]>(
     INITIAL_CONVERSATIONS
   );
+  const [conversationsLoaded, setConversationsLoaded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadConversations = async () => {
+      try {
+        const stored = await AsyncStorage.getItem("@youmeapp/conversations-v1");
+        if (stored && active) {
+          const parsed: unknown = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            setConversations(parsed as Conversation[]);
+          }
+        }
+      } catch (error) {
+        console.warn("Sohbet geçmişi yüklenemedi:", error);
+      } finally {
+        if (active) setConversationsLoaded(true);
+      }
+    };
+
+    void loadConversations();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!conversationsLoaded) return;
+
+    AsyncStorage.setItem(
+      "@youmeapp/conversations-v1",
+      JSON.stringify(conversations)
+    ).catch((error) => {
+      console.warn("Sohbet geçmişi kaydedilemedi:", error);
+    });
+  }, [conversations, conversationsLoaded]);
   const [posts, setPosts] = useState<SocialPost[]>(INITIAL_POSTS);
   const [likedPostIds, setLikedPostIds] = useState<string[]>([]);
   const [savedPostIds, setSavedPostIds] = useState<string[]>([]);
