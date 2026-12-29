@@ -11,12 +11,15 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.youmeapp.app"
     },
-    "android": {
-      "package": "com.youmeapp.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#071A12"
-      }
-    },
+    
+"android": {
+  "package": "com.youmeapp.app",
+  "googleServicesFile": "./google-services.json",
+  "adaptiveIcon": {
+    "backgroundColor": "#071A12"
+  }
+},
+
     "web": {
       "bundler": "metro",
       "output": "static"
