@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "676609564611",
+    "project_id": "youmeapp-prod",
+    "storage_bucket": "youmeapp-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:676609564611:android:1bffaecd32805915e66776",
+        "android_client_info": {
+          "package_name": "com.youmeapp.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAucoTXg6TiS6STc_wp6hNQxH6zdp0hcVw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
